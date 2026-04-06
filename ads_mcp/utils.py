@@ -62,6 +62,10 @@ def _get_login_customer_id() -> str | None:
 
 
 def _get_googleads_client() -> GoogleAdsClient:
+    yaml_path = os.environ.get("GOOGLE_ADS_YAML")
+    if yaml_path and os.path.exists(yaml_path):
+        return GoogleAdsClient.load_from_storage(yaml_path)
+
     args = {
         "credentials": _create_credentials(),
         "developer_token": _get_developer_token(),
